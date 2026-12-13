@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+data/
+outputs/
+*.duckdb
+*.duckdb.wal
+/figures/manuscript_artwork/
