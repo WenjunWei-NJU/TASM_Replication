@@ -50,10 +50,10 @@ python -m figures --recovery-dir outputs/recovery --screening-dir outputs/screen
 | [`recovery`](recovery/README.md) | Ranking recovery, 90% attainment, and matched-volume arrival benchmarks as CSV |
 | [`screening`](screening/README.md) | Rank reliability, staged review schedules, capacity boundaries and out-of-time evaluation as CSV |
 | `supplement maturity` | Annual H7 support, common-cohort comparisons against H10 and the evaluation calendar |
-| `supplement adjustment` | Historical adjustment and growth classification changes for Table S27 |
+| `supplement adjustment` | Historical adjustment and growth classification changes for Table S23 |
 | `supplement channels` | Publication and grant visibility comparison for Table S15 |
 | [`figures`](figures/README.md) | Data-driven redraws of Figures 2–5 |
 
-The stratified seed comes from the Phase 2 certification protocol. Figure 3 uses this benchmark at Q8. See [the figure guide](figures/README.md) for redrawing the empirical charts from the included aggregates without raw patent data.
+Figure 3 presents the uniform random benchmark and includes the filing-quarter-stratified comparison at Q8. See the [figure guide](figures/README.md) for redrawing Figures 2–5 from the included aggregates without raw patent data.
 
-The package covers the analyses and figures listed above. The IPC identification-bound comparison in Table S3 and the supplementary artwork use separate research inputs and are outside these entry points. See each module for its input contract and the level of detail in its output.
+The [recovery guide](recovery/README.md) maps Tables S11–S13 to the analysis outputs. The IPC identification bounds in Table S3, the fixed cross-age check in the Table S13 note, the cutoff-tie diagnostics and supplementary artwork are outside these entry points.
