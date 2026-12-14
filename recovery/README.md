@@ -27,4 +27,8 @@ Both input panels use `UNKNOWN` for unclassified applications. These rows remain
 | `growth_errors_by_path.csv`, `growth_error_summary.csv` | Observed and uniform absolute growth errors on matched positive count support. |
 | `illustrative_growth_case.csv`, `visibility_q8_quartiles.csv` | Relative-visibility results for the selected illustration and quartile-level omission rates. |
 
-Historical rank bands and review schedules are produced by `python -m screening`. The recovery command covers the fixed-pool component of the illustrative growth case, and `python -m supplement adjustment` reports the historical M0–M3 comparison in Table S27. The code retains the seed values for the primary uniform benchmark and the independent maturity and precision checks.
+For Table S11, use the Q8 rows of `matched_volume_by_cohort.csv` for H7, target A, k = 10 and threshold = 10%. Run with the stratified seed above to obtain both benchmarks. The year identifies the later cohort. For the uniform deletion check, use the `omit_filing_year_*` rows of `matched_volume_subsets.csv`. For the stratified check, omit every pair containing the excluded year before averaging the cohort gaps. Multiply recall fractions and gaps by 100 for the reported percentages and percentage points.
+
+For Table S12, see `visibility_support.csv`. For the main rows of Table S13, use the matched observed and uniform rows of `growth_error_summary.csv` at Q8 and Q12.
+
+Historical rank bands and review schedules are produced by `python -m screening`. Run `python -m supplement adjustment` with the reconstructed inputs to obtain the M0–M3 comparison in Table S23.
