@@ -1,4 +1,4 @@
-"""Draw manuscript Figure 5 from the certified Stage 7A risk-cell export.
+"""Draw manuscript Figure 5 from the cohort-level risk and boundary table.
 
 Run `python draw_figure_5.py` with Arial installed and matplotlib, pandas,
 and Pillow available. The input CSV contains the certified plotting columns.

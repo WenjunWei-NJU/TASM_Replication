@@ -6,7 +6,7 @@ Run from the repository root after installing its Python requirements.
 python -m recovery --input-dir outputs/reconstruction --output-dir outputs/recovery
 ```
 
-The default uses 500 arrival paths per random batch. Use `--repeats 3` for a quick run with a synthetic reconstruction dataset. Use `--stratified-seed INTEGER` to include filing-quarter-stratified arrival at Q8 and Q12. Use `--stratified-seed 2026120402` for the batch specified by the Phase 2 certification protocol.
+The default uses 500 arrival paths per random batch. Use `--repeats 3` for a quick run with a synthetic reconstruction dataset. Use `--stratified-seed INTEGER` to include filing-quarter-stratified arrival at Q8 and Q12. Use `--stratified-seed 2026120402` for the batch reported in the study.
 
 | Input Parquet | Required columns |
 | --- | --- |

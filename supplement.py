@@ -256,12 +256,14 @@ def historical_adjustment(input_dir, output_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("analysis", choices=("maturity", "adjustment", "channels"))
+    parser.add_argument("analysis", choices=("maturity", "adjustment", "channels", "count-sensitivity"))
     parser.add_argument("--input-dir", type=Path, default=Path("outputs/reconstruction"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/supplement"))
     args = parser.parse_args()
     if args.analysis == "channels":
         from channels import run as analyze
+    elif args.analysis == "count-sensitivity":
+        from count_sensitivity.analysis import run as analyze
     else:
         analyze = {"maturity": maturity_tables, "adjustment": historical_adjustment}[args.analysis]
     try:

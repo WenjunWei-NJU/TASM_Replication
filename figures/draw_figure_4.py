@@ -1,8 +1,7 @@
 """Redraw manuscript Figure 4 from the certified primary strategy table.
 
 Run `python draw_figure_4.py` with Arial installed and matplotlib, pandas,
-and Pillow available. The input CSV is the unchanged Stage 7A export
-of the primary Phase 3 registry. The final artwork includes later PowerPoint edits.
+and Pillow available. The input CSV contains the primary review schedules. The final artwork includes later PowerPoint edits.
 """
 
 import argparse

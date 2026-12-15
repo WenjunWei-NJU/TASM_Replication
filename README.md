@@ -40,6 +40,8 @@ python -m screening --input-dir outputs/reconstruction --output-dir outputs/scre
 python -m supplement maturity --input-dir outputs/reconstruction --output-dir outputs/supplement
 python -m supplement adjustment --input-dir outputs/reconstruction --output-dir outputs/supplement
 python -m supplement channels --input-dir outputs/reconstruction --output-dir outputs/supplement
+python -m supplement count-sensitivity --input-dir outputs/reconstruction \
+  --output-dir outputs/supplement/count_sensitivity
 python -m figures --recovery-dir outputs/recovery --screening-dir outputs/screening \
   --output-dir outputs/redrawn_figures
 ```
@@ -52,8 +54,23 @@ python -m figures --recovery-dir outputs/recovery --screening-dir outputs/screen
 | `supplement maturity` | Annual H7 support, common-cohort comparisons against H10 and the evaluation calendar |
 | `supplement adjustment` | Historical adjustment and growth classification changes for Table S23 |
 | `supplement channels` | Publication and grant visibility comparison for Table S15 |
+| [`supplement count-sensitivity`](count_sensitivity/README.md) | Section S8, Table S24A–C and Figure S10 inputs from reconstructed panels |
+| `figures.count_sensitivity` | Figure S10 from bundled aggregate data or regenerated figure inputs |
 | [`figures`](figures/README.md) | Data-driven redraws of Figures 2–5 |
 
 Figure 3 presents the uniform random benchmark and includes the filing-quarter-stratified comparison at Q8. See the [figure guide](figures/README.md) for redrawing Figures 2–5 from the included aggregates without raw patent data.
 
 The [recovery guide](recovery/README.md) maps Tables S11–S13 to the analysis outputs. The IPC identification bounds in Table S3, the fixed cross-age check in the Table S13 note, the cutoff-tie diagnostics and supplementary artwork are outside these entry points.
+
+
+## Section S8 reproduction
+
+Recompute all count-floor results and the inputs for Figure S10 from the three study Parquet panels listed in the [Section S8 guide](count_sensitivity/README.md). The analysis uses the uniform seed `20261201` and the filing-quarter-stratified seed `2026120402`, with 500 paths per benchmark.
+
+Redraw Figure S10 using the included aggregate CSVs:
+
+```sh
+python -m figures.count_sensitivity --output-dir outputs/redrawn_figures
+```
+
+Use `--input-dir outputs/supplement/count_sensitivity` to redraw from a panel-based run. Aggregate inputs support figure redrawing. The study's reconstructed panels are required to recompute Table S24 and the diagnostics. Reconstruction from raw records requires the separate files in the [reconstruction guide](reconstruction/README.md) and lies outside the verification of this supplement update.
